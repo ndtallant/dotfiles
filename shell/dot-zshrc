@@ -50,3 +50,4 @@ compinit
 
 # opencode
 export PATH=/Users/nick/.opencode/bin:$PATH
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
