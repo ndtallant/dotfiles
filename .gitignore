@@ -1,1 +1,7 @@
 nvim/plugin/packer_compiled.lua
+
+# Ignore generated Emacs data; keep only the init file.
+emacs/**
+!emacs/dot-config/
+!emacs/dot-config/emacs/
+!emacs/dot-config/emacs/init.el

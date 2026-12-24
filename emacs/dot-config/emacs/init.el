@@ -22,19 +22,16 @@
 
 (package-initialize)
 
-;; TODO: There is a builtin for this lol
-;; progn is a special Emacs form for evaluating a sequence of expressions,
-;; and returning the final expression's result
-(defmacro install (package-name &rest configuration)
-  "Install & refresh if needed, then require"
-  `(progn
-     (unless (package-installed-p ,package-name)
-       (package-refresh-contents)
-       (package-install ,package-name))
-     (require ,package-name)
-     ,@configuration))
+;; Install use-package if necessary.
+(unless (package-installed-p 'use-package)
+  (package-refresh-contents)
+  (package-install 'use-package))
 
-(install 'evil
+(require 'use-package)
+(setq use-package-always-ensure t)
+
+(use-package evil
+  :config
   (evil-mode 1)
   ;; Use Space as the leader key in Evil normal state.
   (define-prefix-command 'my-leader-map)
@@ -43,7 +40,10 @@
   (define-key my-leader-map (kbd "x") #'execute-extended-command))
 
 ;;;; enable Evil Escape for kj in insert mode.
-(install 'evil-escape
-  (setq-default evil-escape-key-sequence "kj")
-  (setq-default evil-escape-delay 0.5)
-  (evil-escape-mode))
+(use-package evil-escape
+  :after evil
+  :custom
+  (evil-escape-key-sequence "kj")
+  (evil-escape-delay 0.5)
+  :config
+  (evil-escape-mode 1))
